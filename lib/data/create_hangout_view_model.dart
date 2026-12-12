@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/config.dart';
 import 'feed_view_model.dart';
 
-/// Form state + validation for the "new hangout" sheet.
 class CreateHangoutState {
   final String title;
   final String place;
@@ -21,7 +20,6 @@ class CreateHangoutState {
     this.showErrors = false,
   });
 
-  /// The picked time today, or tomorrow if it has already passed.
   DateTime get startTime {
     final now = DateTime.now();
     var s = DateTime(now.year, now.month, now.day, hour, minute);
@@ -57,15 +55,14 @@ class CreateHangoutState {
     int? hour,
     int? minute,
     bool? showErrors,
-  }) =>
-      CreateHangoutState(
-        title: title ?? this.title,
-        place: place ?? this.place,
-        maxPeople: maxPeople ?? this.maxPeople,
-        hour: hour ?? this.hour,
-        minute: minute ?? this.minute,
-        showErrors: showErrors ?? this.showErrors,
-      );
+  }) => CreateHangoutState(
+    title: title ?? this.title,
+    place: place ?? this.place,
+    maxPeople: maxPeople ?? this.maxPeople,
+    hour: hour ?? this.hour,
+    minute: minute ?? this.minute,
+    showErrors: showErrors ?? this.showErrors,
+  );
 }
 
 class CreateHangoutViewModel extends Notifier<CreateHangoutState> {
@@ -92,7 +89,9 @@ class CreateHangoutViewModel extends Notifier<CreateHangoutState> {
     state = state.copyWith(showErrors: true);
     if (!state.isValid) return false;
 
-    ref.read(feedViewModelProvider.notifier).create(
+    ref
+        .read(feedViewModelProvider.notifier)
+        .create(
           title: state.title.trim(),
           place: state.place.trim(),
           startTime: state.startTime,
@@ -104,4 +103,5 @@ class CreateHangoutViewModel extends Notifier<CreateHangoutState> {
 
 final createHangoutViewModelProvider =
     NotifierProvider<CreateHangoutViewModel, CreateHangoutState>(
-        CreateHangoutViewModel.new);
+      CreateHangoutViewModel.new,
+    );

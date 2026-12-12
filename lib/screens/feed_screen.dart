@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../viewmodels/create_hangout_view_model.dart';
-import '../viewmodels/feed_view_model.dart';
-import 'create_hangout_sheet.dart';
-import 'hangout_card.dart';
+import '../data/create_hangout_view_model.dart';
+import '../data/feed_view_model.dart';
+import 'widgets/create_hangout_sheet.dart';
+import 'widgets/hangout_card.dart';
 
-/// View: renders state, forwards user actions. No business logic.
 class FeedScreen extends ConsumerWidget {
   const FeedScreen({super.key});
 

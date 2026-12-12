@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../viewmodels/create_hangout_view_model.dart';
+import '../../data/create_hangout_view_model.dart';
 
 class CreateHangoutSheet extends ConsumerWidget {
   const CreateHangoutSheet({super.key});
@@ -50,8 +50,10 @@ class CreateHangoutSheet extends ConsumerWidget {
             const SizedBox(height: 12),
             InkWell(
               onTap: () async {
-                final picked =
-                    await showTimePicker(context: context, initialTime: time);
+                final picked = await showTimePicker(
+                  context: context,
+                  initialTime: time,
+                );
                 if (picked != null) vm.setTime(picked.hour, picked.minute);
               },
               child: InputDecorator(

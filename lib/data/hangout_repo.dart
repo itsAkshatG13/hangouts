@@ -2,23 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/hangout.dart';
 
-/// Data layer. Swap the implementation (shared_preferences, Hive, API...)
-/// without touching view models or views.
 abstract interface class HangoutRepository {
   List<Hangout> loadAll();
   void saveAll(List<Hangout> hangouts);
 }
 
-class InMemoryHangoutRepository implements HangoutRepository {
+class HangoutData implements HangoutRepository {
   List<Hangout>? _items;
 
   @override
-  List<Hangout> loadAll() => _items ??= _seed();
+  List<Hangout> loadAll() => _items ??= _seedData();
 
   @override
   void saveAll(List<Hangout> hangouts) => _items = List.of(hangouts);
 
-  List<Hangout> _seed() {
+  List<Hangout> _seedData() {
     final now = DateTime.now();
     return [
       Hangout(
@@ -49,5 +47,6 @@ class InMemoryHangoutRepository implements HangoutRepository {
   }
 }
 
-final hangoutRepositoryProvider =
-    Provider<HangoutRepository>((ref) => InMemoryHangoutRepository());
+final hangoutRepositoryProvider = Provider<HangoutRepository>(
+  (ref) => HangoutData(),
+);

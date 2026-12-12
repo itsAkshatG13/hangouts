@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/hangout_repository.dart';
+import 'hangout_repo.dart';
 import '../models/hangout.dart';
 
 /// Everything the feed screen needs to render.
@@ -73,5 +73,6 @@ class FeedViewModel extends Notifier<FeedState> {
   }
 }
 
-final feedViewModelProvider =
-    NotifierProvider<FeedViewModel, FeedState>(FeedViewModel.new);
+final feedViewModelProvider = NotifierProvider<FeedViewModel, FeedState>(
+  FeedViewModel.new,
+);

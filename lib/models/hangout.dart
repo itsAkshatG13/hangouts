@@ -1,6 +1,5 @@
 import '../core/config.dart';
 
-/// Model: plain data + domain rules. No Flutter, no Riverpod.
 class Hangout {
   final String id;
   final String title;
@@ -18,21 +17,19 @@ class Hangout {
     required this.attendees,
   });
 
-  /// A new hangout; the creator joins automatically.
   factory Hangout.create({
     required String title,
     required String place,
     required DateTime startTime,
     required int maxPeople,
-  }) =>
-      Hangout(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        title: title,
-        place: place,
-        startTime: startTime,
-        maxPeople: maxPeople,
-        attendees: {kCurrentUserId},
-      );
+  }) => Hangout(
+    id: DateTime.now().microsecondsSinceEpoch.toString(),
+    title: title,
+    place: place,
+    startTime: startTime,
+    maxPeople: maxPeople,
+    attendees: {kCurrentUserId},
+  );
 
   int get spotsLeft => maxPeople - attendees.length;
   bool get isFull => spotsLeft <= 0;
@@ -43,19 +40,26 @@ class Hangout {
   bool isVisibleAt(DateTime now) =>
       expiresAt.isAfter(now) && startTime.isBefore(now.add(kFeedWindow));
 
-  /// Returns the updated hangout, or null if joining isn't allowed (full / already in).
-  Hangout? join() => canJoin ? _withAttendees({...attendees, kCurrentUserId}) : null;
+  Hangout? join() =>
+      canJoin ? copyWith(attendees: {...attendees, kCurrentUserId}) : null;
 
-  /// Returns the updated hangout, or null if the user isn't in it.
-  Hangout? leave() =>
-      hasJoined ? _withAttendees({...attendees}..remove(kCurrentUserId)) : null;
+  Hangout? leave() => hasJoined
+      ? copyWith(attendees: {...attendees}..remove(kCurrentUserId))
+      : null;
 
-  Hangout _withAttendees(Set<String> a) => Hangout(
-        id: id,
-        title: title,
-        place: place,
-        startTime: startTime,
-        maxPeople: maxPeople,
-        attendees: a,
-      );
+  Hangout copyWith({
+    String? id,
+    String? title,
+    String? place,
+    DateTime? startTime,
+    int? maxPeople,
+    Set<String>? attendees,
+  }) => Hangout(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    place: place ?? this.place,
+    startTime: startTime ?? this.startTime,
+    maxPeople: maxPeople ?? this.maxPeople,
+    attendees: attendees ?? Set<String>.of(this.attendees),
+  );
 }
